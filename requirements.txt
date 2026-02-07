@@ -1,0 +1,4 @@
+crewai==0.140.0
+crewai-tools==0.76.0
+python-dotenv>=1.0.0
+yfinance>=1.0.0

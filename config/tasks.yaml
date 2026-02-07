@@ -1,0 +1,53 @@
+research_stock_data:
+  description: >
+    Use the available tools to gather current stock price data and 1-year
+    historical data for {ticker}. Report the key numbers concisely.
+  expected_output: >
+    A concise data summary for {ticker} with current price, market cap,
+    P/E, dividend yield, 52-week range, 1-year/1-month/1-week price changes,
+    average volume, and annualized volatility. Keep it under 300 words.
+  agent: research_analyst
+
+analyze_fundamentals:
+  description: >
+    Use the available tools to gather fundamental financial data for {ticker}.
+    Report key metrics and analyst targets concisely.
+  expected_output: >
+    A concise fundamentals summary for {ticker} with revenue, margins (gross,
+    operating, net), ROE, ROA, debt-to-equity, P/E ratios (trailing, forward),
+    PEG, revenue/earnings growth, and analyst price targets. Include a brief
+    valuation assessment. Keep it under 300 words.
+  agent: financial_analyst
+  context:
+    - research_stock_data
+
+monitor_market_news:
+  description: >
+    Use the available tools to gather the latest news for {ticker}.
+    Summarize each article with sentiment (positive/negative/neutral).
+  expected_output: >
+    A concise news summary for {ticker} listing up to 5 recent articles
+    with title, source, and sentiment assessment. Include an overall
+    sentiment summary. Keep it under 250 words.
+  agent: news_monitor
+  context:
+    - research_stock_data
+
+generate_investment_recommendation:
+  description: >
+    Synthesize all prior analysis to provide an investment recommendation
+    for {ticker}. Give a clear rating and target price.
+    Format the report in professional markdown.
+  expected_output: >
+    A markdown investment report for {ticker} with these sections:
+    ## Executive Summary - Rating (Strong Buy/Buy/Hold/Sell), target price, expected return
+    ## Investment Thesis - 2-3 paragraph rationale
+    ## Financial Highlights - Key metrics summary
+    ## Catalysts - Bulleted positive drivers
+    ## Risk Assessment - Bulleted key risks
+    ## Conclusion - Final recommendation with 6-12 month outlook
+  agent: investment_advisor
+  context:
+    - research_stock_data
+    - analyze_fundamentals
+    - monitor_market_news
